@@ -107,7 +107,7 @@ Open the local URL shown in your terminal.
 ## 📬 Connect With Me
 
 - **GitHub:** [AmanKumar-7762](https://github.com/AmanKumar-7762)
-- **LinkedIn:** Add your LinkedIn profile URL
+- **LinkedIn:** https://www.linkedin.com/in/aman-kumar-841ba52a4
 - **Email:** amanaryan7762@gmail.com
 
 ## 🎯 Career Objective
