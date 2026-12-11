@@ -1,0 +1,45 @@
+/* ==========================================================
+   APP.CSS – page scrolling + fixed side navbar Esme hoga
+========================================================== */
+
+/* smooth scrolling that snaps to the top of each section */
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.portfolio {
+  min-height: 100vh;
+}
+
+.page-container {
+  width: 100%;
+  min-width: 0;
+}
+
+.portfolio-section {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  /* IMPORTANT: 0 so the clicked section starts at the very top
+     (110px here was what left part of Home visible above About) */
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+
+  box-sizing: border-box;
+}
+
+/* keep the navbar visible while scrolling */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  z-index: 1000;
+}

@@ -1,0 +1,535 @@
+
+/* ==========================================================
+   SKILLS.CSS - PREMIUM DEVELOPER THEME
+   Horizontal Slider / Mouse Wheel / Swipe / Progress Bars
+========================================================== */
+
+.skills-page *,
+.skills-page *::before,
+.skills-page *::after {
+  box-sizing: border-box;
+}
+
+/* ================================
+   PAGE
+================================ */
+
+.skills-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+
+  padding: clamp(24px, 4vh, 70px) 0;
+  overflow: hidden;
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 15%,
+      rgba(0, 255, 213, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 85% 25%,
+      rgba(0, 140, 255, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(92, 45, 190, 0.13),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #101923 0%,
+      #172632 50%,
+      #101923 100%
+    );
+}
+
+/* ================================
+   PREMIUM CODING GRID
+================================ */
+
+.skills-page::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(29, 233, 201, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(29, 233, 201, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
+
+/* ================================
+   CODING BACKGROUND
+================================ */
+
+.skills-code-bg {
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+
+  transform: rotate(-4deg);
+}
+
+.code-lines {
+  column-width: 440px;
+  column-gap: 70px;
+
+  color: rgba(180, 220, 230, 0.13);
+  font-family: "Roboto Mono", monospace;
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre;
+
+  filter: blur(0.4px);
+}
+
+.code-kw {
+  color: rgba(255, 105, 135, 0.35);
+}
+
+.code-str {
+  color: rgba(29, 233, 201, 0.35);
+}
+
+/* Dark overlay */
+
+.skills-code-bg::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(16, 25, 35, 0.35) 0%,
+      rgba(16, 25, 35, 0.65) 75%,
+      rgba(16, 25, 35, 0.8) 100%
+    );
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.skills-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: clamp(24px, 6vh, 60px);
+
+  position: relative;
+  z-index: 2;
+}
+
+.skills-title {
+  color: #1de9c9;
+
+  font-family: "Ubuntu", "Segoe UI", sans-serif;
+  font-size: clamp(40px, min(3.4vw, 7vh), 64px);
+
+  font-weight: 500;
+  line-height: 1.1;
+
+  text-shadow:
+    0 0 12px rgba(29, 233, 201, 0.2),
+    0 0 30px rgba(29, 233, 201, 0.08);
+}
+
+.skills-line {
+  position: relative;
+
+  display: block;
+  width: clamp(130px, 10.5vw, 200px);
+  height: 3px;
+
+  margin:
+    clamp(12px, 2.2vh, 22px)
+    0
+    clamp(10px, 1.8vh, 18px);
+
+  background: #1de9c9;
+  border-radius: 3px;
+
+  box-shadow: 0 0 12px rgba(29, 233, 201, 0.4);
+}
+
+.skills-line::before,
+.skills-line::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+
+  width: 14px;
+  height: 14px;
+
+  background: #1de9c9;
+  border-radius: 50%;
+
+  transform: translateY(-50%);
+  box-shadow: 0 0 12px rgba(29, 233, 201, 0.5);
+}
+
+.skills-line::before {
+  left: -4px;
+}
+
+.skills-line::after {
+  right: -4px;
+}
+
+.skills-subtitle {
+  color: #ffffff;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(13px, min(1.05vw, 2.3vh), 20px);
+}
+
+/* ================================
+   HORIZONTAL SLIDER
+================================ */
+
+.skills-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.skills-track {
+  display: flex;
+  width: 100%;
+
+  transition:
+    transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+
+  will-change: transform;
+}
+
+.skills-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+
+  min-height: clamp(250px, 40vh, 360px);
+
+  padding: 0 130px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  opacity: 0.15;
+
+  transition: opacity 0.7s ease;
+}
+
+.skills-slide.is-active {
+  opacity: 1;
+}
+
+/* ================================
+   ICON BOX
+================================ */
+
+.skill-icon-box {
+  width: clamp(54px, min(3.7vw, 7.8vh), 70px);
+  height: clamp(54px, min(3.7vw, 7.8vh), 70px);
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.055);
+
+  border: 1px solid rgba(29, 233, 201, 0.22);
+  border-radius: 18px;
+
+  font-size: clamp(26px, min(1.9vw, 4vh), 36px);
+
+  box-shadow:
+    0 0 20px rgba(29, 233, 201, 0.06),
+    inset 0 0 15px rgba(29, 233, 201, 0.04);
+
+  transition: 0.3s ease;
+}
+
+.skill-icon-box:hover {
+  transform: translateY(-5px);
+
+  border-color: #1de9c9;
+
+  box-shadow:
+    0 0 25px rgba(29, 233, 201, 0.18);
+}
+
+/* ================================
+   CATEGORY TITLE
+================================ */
+
+.skill-category-title {
+  margin:
+    clamp(10px, 1.8vh, 18px)
+    0
+    clamp(4px, 0.8vh, 8px);
+
+  color: #ffffff;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(24px, min(2.35vw, 4.9vh), 44px);
+
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.skill-category-text {
+  color: #b9c7d2;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(13px, min(1.05vw, 2.2vh), 20px);
+}
+
+/* ================================
+   SKILL CHIPS
+================================ */
+
+.skill-chips {
+  width: 100%;
+  max-width: 1300px;
+
+  margin: clamp(18px, 3.6vh, 34px) 0 0;
+  padding: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap:
+    clamp(10px, 1.4vh, 14px)
+    clamp(10px, 1.2vw, 22px);
+
+  list-style: none;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+
+  padding: 0.7em 1.15em;
+
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.055);
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 40px;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(13px, min(1.15vw, 2.4vh), 22px);
+
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.skill-chip:hover {
+  border-color: rgba(29, 233, 201, 0.7);
+
+  background: rgba(29, 233, 201, 0.09);
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 5px 20px rgba(29, 233, 201, 0.08);
+}
+
+.skill-chip-icon {
+  flex: 0 0 auto;
+  font-size: 1.3em;
+}
+
+/* ================================
+   PROGRESS BARS
+================================ */
+
+.skills-progress {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: clamp(24px, 5vh, 50px);
+
+  position: relative;
+  z-index: 3;
+}
+
+.progress-bar {
+  width: 50px;
+  height: 5px;
+
+  padding: 0;
+
+  background: #46515d;
+
+  border: 0;
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  transition:
+    width 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.progress-bar:hover {
+  background: #7b8995;
+}
+
+.progress-bar.active {
+  width: 110px;
+
+  background: #1de9c9;
+
+  box-shadow:
+    0 0 12px rgba(29, 233, 201, 0.4);
+}
+
+.progress-bar:focus-visible {
+  outline: 2px solid #1de9c9;
+  outline-offset: 3px;
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1100px) {
+  .skills-slide {
+    padding: 0 115px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 800px) {
+  .skills-slide {
+    padding: 0 24px 0 100px;
+  }
+
+  .skill-category-title {
+    font-size: 26px;
+  }
+
+  .skill-chip {
+    font-size: 14px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .skills-page {
+    padding: 40px 0;
+  }
+
+  .skills-slide {
+    padding: 0 16px;
+  }
+
+  .skills-title {
+    font-size: 38px;
+  }
+
+  .skills-subtitle,
+  .skill-category-text {
+    font-size: 13px;
+  }
+
+  .skill-category-title {
+    font-size: 22px;
+  }
+
+  .skill-chip {
+    font-size: 12.5px;
+    white-space: normal;
+  }
+
+  .progress-bar {
+    width: 30px;
+  }
+
+  .progress-bar.active {
+    width: 64px;
+  }
+
+  .code-lines {
+    font-size: 13px;
+  }
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-track,
+  .skills-slide,
+  .skill-chip,
+  .skill-icon-box {
+    transition: none;
+  }
+}

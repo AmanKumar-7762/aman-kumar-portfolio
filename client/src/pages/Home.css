@@ -1,0 +1,631 @@
+/* ==========================================================
+   HOME.CSS - PREMIUM PORTFOLIO DESIGN
+========================================================== */
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+  box-sizing: border-box;
+}
+
+/* ================================
+   PAGE + BACKGROUND
+================================ */
+
+.home-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+
+  padding: 0 clamp(16px, 5.85vw, 112px);
+
+  background:
+    /* film grain */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    /* top-left violet */
+    radial-gradient(ellipse 50% 45% at 6% 8%, rgba(124, 92, 255, 0.20), transparent 70%),
+    /* bottom-right teal */
+    radial-gradient(ellipse 55% 50% at 94% 92%, rgba(0, 217, 184, 0.22), transparent 70%),
+    /* top-right blue */
+    radial-gradient(ellipse 35% 30% at 85% 8%, rgba(56, 130, 255, 0.12), transparent 70%),
+    /* bottom-left soft teal */
+    radial-gradient(ellipse 30% 28% at 5% 95%, rgba(0, 217, 184, 0.08), transparent 70%),
+    linear-gradient(160deg, #2e3342 0%, #292c35 45%, #1d2027 100%);
+}
+
+/* Grid lines + teal dots (center mein visible, edges par fade) */
+.home-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(rgba(0, 217, 184, 0.35) 1px, transparent 1.4px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px, 56px 56px, 56px 56px;
+  background-position: 0 0, 0 0, 0 0;
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 75% at 60% 50%,
+    #000 20%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 75% at 60% 50%,
+    #000 20%,
+    transparent 100%
+  );
+}
+
+/* Slow moving light blobs */
+.home-page::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(circle 280px at 70% 30%, rgba(0, 217, 184, 0.14), transparent 70%),
+    radial-gradient(circle 240px at 25% 70%, rgba(124, 92, 255, 0.12), transparent 70%);
+  filter: blur(30px);
+
+  animation: bgDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes bgDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-3%, 4%, 0) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page::after {
+    animation: none;
+  }
+}
+
+/* Content hamesha background ke upar */
+.home-header,
+.home-layout {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.home-header {
+  min-height: clamp(80px, 6.2vw, 116px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #f5f5f5;
+  text-decoration: none;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(20px, 2.1vw, 40px);
+}
+
+.home-brand span {
+  color: #00d9b8;
+}
+
+.home-brand strong {
+  font-weight: 600;
+}
+
+.header-contact {
+  padding: 0.7em 1.5em;
+
+  color: #00d9b8;
+  border: 1px solid #00d9b8;
+  border-radius: 40px;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(13px, 1.1vw, 21px);
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.header-contact:hover {
+  color: #292c35;
+  background: #00d9b8;
+}
+
+/* ================================
+   MAIN LAYOUT
+================================ */
+
+.home-layout {
+  --fs: clamp(9px, min(0.93vw, 1.7vh), 17.5px);
+
+  width: 100%;
+  display: grid;
+
+  grid-template-columns:
+    calc(var(--fs) * 30.5)
+    minmax(0, 1fr);
+
+  column-gap: clamp(30px, 5.1vw, 96px);
+  align-items: stretch;
+
+  padding-left: clamp(0px, 4.3vw, 80px);
+}
+
+/* ================================
+   PROFILE CARD
+================================ */
+
+.profile-card {
+  --card-radius: 12em;
+
+  position: relative;
+  z-index: 1;
+
+  font-size: var(--fs);
+
+  width: 100%;
+  min-height: 52em;
+
+  margin-top: -0.2em;
+  padding: 2.6em 2em 2.5em;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  background: #292c35;
+
+  /* White boundary on all four sides */
+  border: 4px solid #ffffff;
+
+  border-radius:
+    var(--card-radius)
+    0
+    var(--card-radius)
+    0;
+
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.04),
+    0 0 12px rgba(0, 217, 184, 0.08);
+}
+
+/* ================================
+   TEAL BORDER
+   FULL TOP + TOP LEFT CURVE + FULL LEFT
+================================ */
+
+.profile-card::before {
+  content: "";
+
+  position: absolute;
+
+  /* Extend slightly outside the white border */
+  inset: -7px;
+
+  width: auto;
+  height: auto;
+
+  /* Complete top and left teal lines */
+  border-top: 3px solid #00d9b8;
+  border-left: 3px solid #00d9b8;
+
+  /* Follow the rounded top-left corner */
+  border-radius:
+    calc(var(--card-radius) + 7px)
+    0
+    0
+    0;
+
+  pointer-events: none;
+  z-index: 2;
+
+  filter: drop-shadow(
+    0 0 4px rgba(0, 217, 184, 0.5)
+  );
+}
+
+/* ================================
+   PROFILE PHOTO AND DETAILS
+================================ */
+
+.profile-top {
+  margin-bottom: 2.5em;
+  text-align: center;
+}
+
+.profile-photo {
+  display: block;
+
+  width: 11.75em;
+  height: 11.75em;
+
+  margin: 0 auto 1.45em;
+
+  object-fit: cover;
+  object-position: center 25%;
+
+  border: 0.19em solid #00d9b8;
+  border-radius: 50%;
+}
+
+.profile-top h2 {
+  margin: 0 0 0.3em;
+
+  color: #f5f5f5;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.profile-top p {
+  margin: 0;
+
+  color: #f5f5f5;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: 1.2em;
+}
+
+/* ================================
+   CONTACT DETAILS
+================================ */
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+
+  margin: 0 0 1.5em 0.5em;
+}
+
+.profile-details a {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+
+  color: #f5f5f5;
+  text-decoration: none;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: 1.12em;
+  line-height: 1.4;
+}
+
+.detail-icon {
+  flex: 0 0 1.2em;
+
+  display: grid;
+  place-items: center;
+
+  color: #00d9b8;
+  font-size: 1.05em;
+}
+
+.detail-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-details a:hover,
+.profile-details a:hover .detail-text {
+  color: #00d9b8;
+}
+
+/* ================================
+   PROFILE TAGS
+================================ */
+
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 0.8em;
+
+  margin: 0 0 1.9em 0.5em;
+}
+
+.profile-tags span {
+  padding: 0.12em 0.65em;
+
+  color: #142b2a;
+  background: #00d9b8;
+
+  border-radius: 2em;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+/* ================================
+   DOWNLOAD CV BUTTON
+================================ */
+
+.download-cv {
+  margin-top: auto;
+  align-self: flex-start;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+
+  font-size: 1.7em;
+  padding: 0.8em 1.9em;
+  min-width: 12em;
+
+  color: #292c35;
+  background: #ffffff;
+
+  border-radius: 3em;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: 0.3s;
+}
+
+.download-cv:hover {
+  background: #00d9b8;
+  transform: translateY(-3px);
+}
+
+.download-cv svg {
+  font-size: 1.1em;
+}
+
+/* ================================
+   HERO SECTION
+================================ */
+
+.hero-section {
+  min-width: 0;
+
+  padding: 20px 0 20px 48px;
+
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 920px;
+  text-align: left;
+}
+
+/* HTML TAG LABELS */
+
+.hero-html {
+  display: block;
+
+  color: #8ce9dc;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(11px, 0.85vw, 16px);
+  line-height: 1.4;
+}
+
+/* MAIN HEADING */
+
+.hero-content h1 {
+  display: inline-block;
+
+  margin: 0.2em 0 0 20px;
+
+  color: #f5f5f5;
+
+  font-family: "Ubuntu", "Segoe UI", sans-serif;
+  font-size: clamp(34px, 3.4vw, 64px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.hero-content h1 span {
+  color: #00d9b8;
+}
+
+/* CLOSING H1 TAG */
+
+.hero-content h1 + .hero-html.closing {
+  display: inline-block;
+
+  margin: 0 0 0 4px;
+  vertical-align: baseline;
+}
+
+/* PARAGRAPH TAG */
+
+.paragraph-tag {
+  margin-top: clamp(24px, 2vw, 38px);
+}
+
+/* DESCRIPTION */
+
+.hero-description {
+  max-width: 45em;
+
+  margin: 1.5em 0 1.4em 15px;
+
+  color: #eeeeee;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(11px, 1.06vw, 20px);
+  line-height: 1.38;
+  text-align: left;
+}
+
+/* CLOSING P TAG */
+
+.hero-html.closing {
+  margin-top: 0;
+}
+
+/* ================================
+   LET'S TALK BUTTON
+================================ */
+
+.talk-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+
+  margin: 12px 0 0 30px;
+
+  color: #00d9b8;
+  text-decoration: none;
+
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(18px, 1.6vw, 30px);
+  font-weight: 700;
+}
+
+.talk-button span {
+  width: 1.7em;
+  height: 1.7em;
+
+  display: grid;
+  place-items: center;
+
+  color: #00d9b8;
+  background: #3b3f48;
+
+  border-radius: 50%;
+  font-size: 0.7em;
+}
+
+.talk-button:hover {
+  color: #ffffff;
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1100px) {
+  .home-page {
+    padding-left: 115px;
+    padding-right: 24px;
+  }
+
+  .home-layout {
+    --fs: 12.5px;
+
+    column-gap: 30px;
+    padding-left: 0;
+  }
+
+  .hero-section {
+    padding-left: 20px;
+  }
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 800px) {
+  .home-header {
+    min-height: 75px;
+  }
+
+  .home-layout {
+    --fs: 14px;
+
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+
+    padding-top: 25px;
+  }
+
+  .profile-card {
+    max-width: 29.7em;
+    min-height: 0;
+    margin: 0 auto;
+  }
+
+  .hero-section {
+    padding: 10px 0 30px;
+  }
+
+  .hero-content h1 {
+    margin-left: 0;
+  }
+
+  .hero-description,
+  .talk-button {
+    margin-left: 0;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .home-page {
+    padding: 0 16px;
+  }
+
+  .home-brand {
+    font-size: 17px;
+  }
+
+  .header-contact {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .home-layout {
+    --fs: 12.5px;
+  }
+
+  .profile-card {
+    --card-radius: 9em;
+  }
+
+  .download-cv {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .talk-button {
+    font-size: 17px;
+  }
+}

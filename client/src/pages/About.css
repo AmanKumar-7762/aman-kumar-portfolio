@@ -1,0 +1,302 @@
+/* ==========================================================
+   ABOUT.CSS (final v2)
+   - smaller "About Me" title (no longer stretches tall)
+   - bigger paragraph text, centered inside the card
+   - gap from the side navbar
+========================================================== */
+
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+  box-sizing: border-box;
+}
+
+/* ================================
+   PAGE
+================================ */
+
+.about-page {
+  width: 100%;
+  min-height: 100vh;
+
+  /* left padding keeps the content away from the vertical navbar */
+  padding: clamp(40px, 4.5vw, 90px) clamp(16px, 5vw, 60px) clamp(40px, 4.5vw, 90px) 130px;
+
+  display: flex;
+  align-items: center;          /* whole block sits in the middle of the page */
+
+  background-color: #191d22;
+  background-image:
+    repeating-radial-gradient(
+      ellipse at 15% 15%,
+      transparent 0,
+      transparent 35px,
+      rgba(0, 217, 184, 0.08) 37px,
+      transparent 40px
+    );
+}
+
+/* ================================
+   GRID
+   title (col 1, row 1) | description card (col 1, row 2)
+   approach card (col 2, rows 1-2)
+================================ */
+
+.about-container {
+  width: 100%;
+  max-width: 1434px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  column-gap: 4%;
+  row-gap: 24px;
+}
+
+/* wrapper disappears so its children join the grid above */
+.about-layout {
+  display: contents;
+}
+
+/* ================================
+   TITLE  (smaller, fits its text)
+================================ */
+
+.about-title {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: start;            /* stops the box from stretching tall */
+
+  margin: 0;
+  padding: 0.25em 0.6em 0.3em;
+
+  color: #ffffff;
+  border: 3px solid #00d9b8;
+  border-radius: 12px 0 36px 16px;
+
+  font-family: "Ubuntu", "Segoe UI", sans-serif;
+  font-size: clamp(26px, 2.2vw, 42px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* ================================
+   DESCRIPTION CARD
+================================ */
+
+.about-description-card {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+
+  /* paragraph block sits in the vertical middle of the card */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 34px 40px;
+
+  background: #292c35;
+  border-radius: 45px;
+
+  font-family: "Roboto Mono", monospace;
+}
+
+.about-html-tag {
+  display: block;
+
+  color: #8ce9dc;
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(12px, 0.95vw, 18px);
+  line-height: 1.4;
+}
+
+.about-html-tag:last-child {
+  margin-top: 6px;
+}
+
+.about-description-card h2 {
+  margin: 0.4em 0 0.35em;
+
+  color: #00d9b8;
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(24px, 1.85vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.about-description-card p {
+  margin: 0 0 14px;
+
+  color: #eeeeee;
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(12px, 1.05vw, 20px);   /* bigger paragraph text */
+  line-height: 1.45;
+}
+
+.about-highlight {
+  color: #00d9b8;
+}
+
+/* ================================
+   APPROACH CARD
+================================ */
+
+.approach-card {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 30px 30px 20px;
+
+  background: rgba(20, 24, 29, 0.85);
+  border: 1px solid rgba(0, 217, 184, 0.45);
+  border-radius: 40px;
+}
+
+.approach-label {
+  display: block;
+
+  color: #00d9b8;
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(12px, 0.9vw, 17px);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.approach-card > h2 {
+  margin: 0.75em 0 0.7em;
+
+  color: #ffffff;
+  font-family: "Ubuntu", "Segoe UI", sans-serif;
+  font-size: clamp(22px, 1.75vw, 33px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.approach-item {
+  /* 1em here = number size, so the title column stays aligned */
+  font-size: clamp(13px, 0.9vw, 17px);
+
+  display: grid;
+  grid-template-columns: 2.3em minmax(0, 1fr);
+  align-items: start;
+
+  padding: 17px 0 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.approach-number {
+  color: #00d9b8;
+  font-family: "Roboto Mono", monospace;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.approach-item h3 {
+  margin: 0 0 6px;
+
+  color: #ffffff;
+  font-family: "Roboto Mono", monospace;
+  font-size: 1.18em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.approach-item p {
+  margin: 0;
+
+  color: #b9bdc5;
+  font-family: "Roboto Mono", monospace;
+  font-size: 1em;
+  line-height: 1.55;
+}
+
+/* ================================
+   LAPTOP
+================================ */
+
+@media (max-width: 1100px) {
+  .about-page {
+    padding-left: 115px;
+    padding-right: 24px;
+  }
+
+  .about-container {
+    grid-template-columns: minmax(0, 1fr) 31%;
+    column-gap: 26px;
+  }
+
+  .about-description-card {
+    padding: 28px 26px;
+  }
+}
+
+/* ================================
+   TABLET – stack everything
+================================ */
+
+@media (max-width: 950px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+  }
+
+  .about-title,
+  .about-description-card,
+  .approach-card {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .about-description-card p {
+    font-size: 15px;
+  }
+
+  .about-html-tag,
+  .approach-label {
+    font-size: 13px;
+  }
+
+  .approach-item {
+    font-size: 14px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .about-page {
+    padding: 35px 18px;
+  }
+
+  .about-title {
+    font-size: 28px;
+    border-radius: 10px 0 26px 12px;
+  }
+
+  .about-description-card {
+    padding: 22px 18px;
+    border-radius: 28px;
+  }
+
+  .about-description-card p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .approach-card {
+    padding: 22px;
+    border-radius: 28px;
+  }
+
+  .approach-card > h2 {
+    font-size: 24px;
+  }
+}
